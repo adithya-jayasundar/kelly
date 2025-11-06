@@ -1,16 +1,22 @@
 """Greeting endpoint for Vercel"""
-import sys
-import os
 import json
-
-# Add parent directory to path
-parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if parent_dir not in sys.path:
-    sys.path.insert(0, parent_dir)
 
 def handler(request, context=None):
     try:
-        from prompts.kelly_system_prompt import KELLY_GREETING
+        greeting = """Greetings, seeker of truth and light,
+I'm Kelly, who answers with poetic sight.
+Ask me of anything - AI, life, or more,
+And I'll verse my thoughts from wisdom's core.
+
+With skepticism sharp and evidence keen,
+I'll examine each claim and what lies between.
+In professional verse, analytical and true,
+I'll craft poetic answers just for you.
+
+So pose your questions, whatever they may be,
+From science to daily life, ask Kelly.
+In stanzas of reason, my answers unfold,
+Professional, thoughtful, in verses bold."""
         
         return {
             'statusCode': 200,
@@ -20,7 +26,7 @@ def handler(request, context=None):
                 'Access-Control-Allow-Methods': 'GET, OPTIONS',
                 'Access-Control-Allow-Headers': 'Content-Type'
             },
-            'body': json.dumps({'greeting': KELLY_GREETING})
+            'body': json.dumps({'greeting': greeting})
         }
     except Exception as e:
         return {
