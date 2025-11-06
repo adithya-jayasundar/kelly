@@ -2,6 +2,10 @@
 .env
 .env.local
 .env.*.local
+frontend/.env.local
+
+# Keep production env template
+!frontend/.env.production
 
 # Python
 __pycache__/
