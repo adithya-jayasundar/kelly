@@ -8,7 +8,10 @@ const ChatInterface = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [systemStatus, setSystemStatus] = useState(null);
   const messagesEndRef = useRef(null);
-  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+  
+  // Use /api for production (same domain), localhost for development
+  const API_URL = import.meta.env.VITE_API_URL || 
+                  (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api');
 
   useEffect(() => {
     checkHealth();
