@@ -99,16 +99,20 @@ def examples():
 
 
 if __name__ == '__main__':
+    import os
+    port = int(os.getenv('PORT', 5000))
+    
     print("\n" + "="*50)
     print("🚀 Starting Kelly Backend Server")
     print("="*50)
-    print("📡 API will be available at: http://localhost:5000/api")
-    print("🔍 Health check: http://localhost:5000/api/health")
-    print("💬 Chat endpoint: POST http://localhost:5000/api/chat")
-    print("👋 Greeting: http://localhost:5000/api/greeting")
+    print(f"📡 API will be available at: http://localhost:{port}/api")
+    print(f"🔍 Health check: http://localhost:{port}/api/health")
+    print(f"💬 Chat endpoint: POST http://localhost:{port}/api/chat")
+    print(f"👋 Greeting: http://localhost:{port}/api/greeting")
     print("="*50 + "\n")
     
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    # Use PORT from environment (for Render/Railway) or default to 5000
+    app.run(debug=False, host='0.0.0.0', port=port)
 
 # Vercel serverless handler
 handler = app
