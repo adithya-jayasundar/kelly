@@ -1,16 +1,13 @@
-"""Simple test endpoint to verify API is working"""
+from http.server import BaseHTTPRequestHandler
 import json
 
-def handler(request, context=None):
-    return {
-        'statusCode': 200,
-        'headers': {
-            'Content-Type': 'application/json',
-            'Access-Control-Allow-Origin': '*'
-        },
-        'body': json.dumps({
-            'status': 'ok', 
-            'message': 'API is working!',
-            'request_keys': list(request.keys()) if isinstance(request, dict) else str(type(request))
-        })
-    }
+class handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header('Content-type', 'application/json')
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.end_headers()
+        
+        response = json.dumps({'status': 'ok', 'message': 'API is working!'})
+        self.wfile.write(response.encode())
+        return

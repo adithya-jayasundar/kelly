@@ -1,8 +1,8 @@
-"""Greeting endpoint for Vercel"""
+from http.server import BaseHTTPRequestHandler
 import json
 
-def handler(request, context=None):
-    try:
+class handler(BaseHTTPRequestHandler):
+    def do_GET(self):
         greeting = """Greetings, seeker of truth and light,
 I'm Kelly, who answers with poetic sight.
 Ask me of anything - AI, life, or more,
@@ -18,22 +18,11 @@ From science to daily life, ask Kelly.
 In stanzas of reason, my answers unfold,
 Professional, thoughtful, in verses bold."""
         
-        return {
-            'statusCode': 200,
-            'headers': {
-                'Content-Type': 'application/json',
-                'Access-Control-Allow-Origin': '*',
-                'Access-Control-Allow-Methods': 'GET, OPTIONS',
-                'Access-Control-Allow-Headers': 'Content-Type'
-            },
-            'body': json.dumps({'greeting': greeting})
-        }
-    except Exception as e:
-        return {
-            'statusCode': 500,
-            'headers': {
-                'Content-Type': 'application/json',
-                'Access-Control-Allow-Origin': '*'
-            },
-            'body': json.dumps({'error': str(e)})
-        }
+        self.send_response(200)
+        self.send_header('Content-type', 'application/json')
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.end_headers()
+        
+        response = json.dumps({'greeting': greeting})
+        self.wfile.write(response.encode())
+        return
