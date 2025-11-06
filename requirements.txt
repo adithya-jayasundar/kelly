@@ -1,0 +1,15 @@
+# Minimal dependencies for running a small Flask server that uses a Gemini API key
+# (only install what you need)
+flask
+flask-cors
+python-dotenv
+requests
+
+# Optional provider-specific packages (uncomment/install only if you need them):
+# ollama
+# groq
+# huggingface-hub
+
+# To pin exact versions after installing locally, run:
+#   pip freeze > requirements.txt
+# This will replace the above with exact pinned versions for reproducible installs.
